@@ -1,0 +1,58 @@
+<navigation-bar
+  title="{{pageTitle}}"
+  back="{{false}}"
+  color="#f7e7ae"
+  background="transparent"
+></navigation-bar>
+
+<view class="page-shell">
+  <view class="top-panel">
+    <button class="dice-count-trigger" bindtap="openCountPicker" disabled="{{isRolling}}">
+      <dice-face value="{{5}}" size="small"></dice-face>
+      <text class="dice-count-text">x {{diceCount}}</text>
+    </button>
+    <text class="top-hint">{{statusText}}</text>
+  </view>
+
+  <view class="cup-stage {{isRolling ? 'is-rolling' : ''}}">
+    <view class="cup-cap"></view>
+    <view class="cup-body">
+      <view class="cup-highlight"></view>
+      <view class="cup-inner-glow"></view>
+    </view>
+    <view class="cup-shadow"></view>
+  </view>
+
+  <view class="score-panel">
+    <text class="score-value">{{isRolling ? '...' : totalPoints}}</text>
+    <text class="score-unit">{{scoreUnit}}</text>
+  </view>
+
+  <view class="result-grid {{isRolling ? 'is-muted' : ''}}">
+    <view class="result-card" wx:for="{{diceCards}}" wx:key="key">
+      <view class="result-meta">
+        <text class="result-label">{{resultPrefix}}{{index + 1}}{{resultSuffix}}</text>
+      </view>
+      <dice-face value="{{item.value}}" size="medium"></dice-face>
+    </view>
+  </view>
+
+  <view class="tray-section">
+    <view class="tray {{isRolling ? 'is-rolling' : ''}}">
+      <view class="tray-dice tray-dice-{{index}}" wx:for="{{diceCards}}" wx:key="key">
+        <dice-face value="{{item.value}}" size="small"></dice-face>
+      </view>
+    </view>
+  </view>
+
+  <button class="shake-button {{isRolling ? 'is-rolling' : ''}}" bindtap="handleRoll" disabled="{{isRolling}}">
+    {{isRolling ? rollLoadingLabel : rollIdleLabel}}
+  </button>
+</view>
+
+<dice-count-sheet
+  visible="{{isCountPickerVisible}}"
+  currentCount="{{diceCount}}"
+  bind:close="closeCountPicker"
+  bind:select="handleCountSelect"
+></dice-count-sheet>

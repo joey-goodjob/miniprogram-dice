@@ -1,0 +1,334 @@
+page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(79, 132, 87, 0.42), transparent 240rpx),
+    linear-gradient(180deg, #1f6d36 0%, #145428 100%);
+  color: #fff6d6;
+}
+
+.page-shell {
+  min-height: calc(100vh - 88rpx);
+  padding: 18rpx 32rpx 72rpx;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.top-panel {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.dice-count-trigger {
+  width: auto;
+  min-width: 188rpx;
+  margin: 0;
+  padding: 12rpx 22rpx 12rpx 14rpx;
+  border-radius: 999rpx;
+  border: 1px solid rgba(255, 244, 204, 0.18);
+  background: rgba(11, 33, 18, 0.32);
+  box-shadow: inset 0 2rpx 10rpx rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  align-self: flex-start;
+}
+
+.dice-count-trigger::after,
+.shake-button::after {
+  border: none;
+}
+
+.dice-count-text {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #f8efcc;
+}
+
+.top-hint {
+  font-size: 24rpx;
+  line-height: 1.6;
+  color: rgba(248, 239, 204, 0.78);
+}
+
+.cup-stage {
+  position: relative;
+  width: 100%;
+  height: 480rpx;
+  margin-top: 28rpx;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  transform-origin: center top;
+}
+
+.cup-stage.is-rolling {
+  animation: cup-sway 0.96s ease-in-out;
+}
+
+.cup-cap {
+  position: absolute;
+  top: 0;
+  width: 220rpx;
+  height: 36rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(180deg, #e6bd4a 0%, #b78317 100%);
+  box-shadow: inset 0 6rpx 10rpx rgba(255, 244, 196, 0.35);
+}
+
+.cup-body {
+  position: absolute;
+  top: 22rpx;
+  width: 520rpx;
+  height: 408rpx;
+  border-radius: 80rpx 80rpx 150rpx 150rpx;
+  background:
+    linear-gradient(180deg, rgba(57, 57, 57, 0.98) 0%, rgba(20, 20, 20, 0.98) 100%);
+  box-shadow:
+    0 32rpx 48rpx rgba(0, 0, 0, 0.28),
+    inset 0 10rpx 14rpx rgba(255, 255, 255, 0.08),
+    inset 0 -24rpx 28rpx rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.cup-highlight {
+  position: absolute;
+  top: 30rpx;
+  left: 80rpx;
+  width: 120rpx;
+  height: 220rpx;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), transparent);
+  border-radius: 999rpx;
+  transform: rotate(10deg);
+}
+
+.cup-inner-glow {
+  position: absolute;
+  inset: 26rpx;
+  border-radius: 60rpx 60rpx 130rpx 130rpx;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.cup-shadow {
+  position: absolute;
+  bottom: 0;
+  width: 460rpx;
+  height: 64rpx;
+  background: rgba(0, 0, 0, 0.28);
+  border-radius: 999rpx;
+  filter: blur(10rpx);
+}
+
+.score-panel {
+  margin-top: 8rpx;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10rpx;
+}
+
+.score-value {
+  font-size: 92rpx;
+  line-height: 1;
+  font-weight: 700;
+  color: #fffaf0;
+  text-shadow: 0 10rpx 20rpx rgba(0, 0, 0, 0.18);
+}
+
+.score-unit {
+  font-size: 28rpx;
+  color: rgba(255, 246, 214, 0.78);
+}
+
+.result-grid {
+  width: 100%;
+  margin-top: 28rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18rpx;
+  justify-content: center;
+  transition: opacity 0.25s ease;
+}
+
+.result-grid.is-muted {
+  opacity: 0.55;
+}
+
+.result-card {
+  min-width: 200rpx;
+  padding: 14rpx 18rpx;
+  border-radius: 28rpx;
+  background: rgba(17, 67, 32, 0.42);
+  border: 1px solid rgba(255, 244, 204, 0.08);
+  box-shadow: 0 10rpx 22rpx rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+
+.result-meta {
+  min-width: 68rpx;
+}
+
+.result-label {
+  font-size: 24rpx;
+  color: rgba(255, 246, 214, 0.86);
+}
+
+.tray-section {
+  width: 100%;
+  margin-top: 40rpx;
+  display: flex;
+  justify-content: center;
+}
+
+.tray {
+  position: relative;
+  width: 100%;
+  max-width: 620rpx;
+  height: 236rpx;
+  border-radius: 999rpx;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(52, 52, 52, 0.9), rgba(12, 12, 12, 0.98) 68%);
+  border: 6rpx solid rgba(62, 62, 62, 0.85);
+  box-shadow:
+    inset 0 14rpx 18rpx rgba(255, 255, 255, 0.07),
+    inset 0 -20rpx 22rpx rgba(0, 0, 0, 0.6),
+    0 16rpx 28rpx rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+}
+
+.tray.is-rolling {
+  animation: tray-bounce 0.96s ease-in-out;
+}
+
+.tray::before {
+  content: '';
+  position: absolute;
+  inset: 18rpx;
+  border-radius: 999rpx;
+  border: 2rpx solid rgba(255, 255, 255, 0.08);
+}
+
+.tray-dice {
+  position: absolute;
+}
+
+.tray-dice-0 {
+  top: 34rpx;
+  left: 92rpx;
+  transform: rotate(-18deg);
+}
+
+.tray-dice-1 {
+  top: 54rpx;
+  left: 220rpx;
+  transform: rotate(10deg);
+}
+
+.tray-dice-2 {
+  top: 48rpx;
+  right: 116rpx;
+  transform: rotate(18deg);
+}
+
+.tray-dice-3 {
+  bottom: 44rpx;
+  left: 182rpx;
+  transform: rotate(-10deg);
+}
+
+.tray-dice-4 {
+  bottom: 36rpx;
+  right: 170rpx;
+  transform: rotate(16deg);
+}
+
+.tray-dice-5 {
+  top: 88rpx;
+  left: 38rpx;
+  transform: rotate(8deg);
+}
+
+.tray-dice-6 {
+  top: 98rpx;
+  right: 44rpx;
+  transform: rotate(-12deg);
+}
+
+.tray-dice-7 {
+  bottom: 18rpx;
+  left: 60rpx;
+  transform: rotate(14deg);
+}
+
+.tray-dice-8 {
+  top: 22rpx;
+  left: 338rpx;
+  transform: rotate(-8deg);
+}
+
+.tray-dice-9 {
+  bottom: 24rpx;
+  right: 62rpx;
+  transform: rotate(-18deg);
+}
+
+.shake-button {
+  margin-top: 56rpx;
+  width: 208rpx;
+  height: 208rpx;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #f8d86c 0%, #d8a52b 60%, #b77d18 100%);
+  color: #4a2d03;
+  font-size: 72rpx;
+  font-weight: 700;
+  letter-spacing: 6rpx;
+  box-shadow:
+    0 20rpx 26rpx rgba(0, 0, 0, 0.2),
+    inset 0 10rpx 14rpx rgba(255, 248, 202, 0.4),
+    inset 0 -10rpx 12rpx rgba(120, 74, 10, 0.24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.shake-button.is-rolling {
+  opacity: 0.9;
+  transform: scale(0.98);
+}
+
+@keyframes cup-sway {
+  0%,
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  20% {
+    transform: rotate(-4deg) translateY(10rpx);
+  }
+  50% {
+    transform: rotate(5deg) translateY(-8rpx);
+  }
+  75% {
+    transform: rotate(-3deg) translateY(6rpx);
+  }
+}
+
+@keyframes tray-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateY(-6rpx);
+  }
+  50% {
+    transform: translateY(6rpx);
+  }
+  75% {
+    transform: translateY(-4rpx);
+  }
+}

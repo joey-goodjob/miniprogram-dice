@@ -1,0 +1,24 @@
+<view wx:if="{{visible}}" class="sheet-root">
+  <view class="sheet-mask" bindtap="handleMaskTap"></view>
+  <view class="sheet-panel">
+    <view class="sheet-header">
+      <view>
+        <text class="sheet-title">{{titleText}}</text>
+        <text class="sheet-subtitle">{{subtitleText}}</text>
+      </view>
+      <button class="sheet-close" bindtap="handleCloseTap">{{closeText}}</button>
+    </view>
+
+    <view class="sheet-grid">
+      <button
+        class="sheet-option {{currentCount === item ? 'is-active' : ''}}"
+        wx:for="{{countOptions}}"
+        wx:key="*this"
+        data-count="{{item}}"
+        bindtap="handleSelect"
+      >
+        {{item}} {{itemSuffix}}
+      </button>
+    </view>
+  </view>
+</view>

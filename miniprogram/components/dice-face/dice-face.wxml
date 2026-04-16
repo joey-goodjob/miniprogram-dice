@@ -1,0 +1,11 @@
+<view class="dice-face dice-face--{{size}}">
+  <view class="pip pip-top-left {{dots.topLeft ? 'is-active' : ''}}"></view>
+  <view class="pip pip-top-center {{dots.topCenter ? 'is-active' : ''}}"></view>
+  <view class="pip pip-top-right {{dots.topRight ? 'is-active' : ''}}"></view>
+  <view class="pip pip-middle-left {{dots.middleLeft ? 'is-active' : ''}}"></view>
+  <view class="pip pip-center {{dots.center ? 'is-active' : ''}}"></view>
+  <view class="pip pip-middle-right {{dots.middleRight ? 'is-active' : ''}}"></view>
+  <view class="pip pip-bottom-left {{dots.bottomLeft ? 'is-active' : ''}}"></view>
+  <view class="pip pip-bottom-center {{dots.bottomCenter ? 'is-active' : ''}}"></view>
+  <view class="pip pip-bottom-right {{dots.bottomRight ? 'is-active' : ''}}"></view>
+</view>

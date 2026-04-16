@@ -1,0 +1,29 @@
+# 依赖目录
+node_modules/
+
+# 编译输出
+miniprogram_npm/
+*.js
+*.js.map
+
+# 但保留 .d.ts 类型定义文件
+!*.d.ts
+
+# 微信开发者工具私有配置（包含个人appid等敏感信息）
+project.private.config.json
+
+# IDE
+.vscode/
+.idea/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log
+npm-debug.log*
+
+# 临时文件
+*.tmp
+*.temp
